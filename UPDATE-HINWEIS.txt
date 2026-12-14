@@ -1,0 +1,25 @@
+OCR PDF STUDIO – DEBUG- UND SPRACHFIX
+
+WICHTIG: Die vorhandene OCR-Installation bleibt erhalten. Setup-OCR.bat muss NICHT erneut ausgeführt werden.
+
+1. OCR PDF Studio im Browser über den Button „Beenden ×“ schließen.
+2. Dieses ZIP in einen NEUEN temporären Ordner entpacken.
+3. Die enthaltene Datei „OCR-PDF-Studio-Update.exe“ in den bisherigen Anwendungsordner kopieren:
+   ...\OCR-PDF-Studio-WinGet-frei-Installpaket-20261214\ocr-pdf-studio\
+4. Die vorhandene EXE ersetzen.
+5. Die neue EXE starten.
+
+Die übrigen Dateien im bisherigen Anwendungsordner müssen erhalten bleiben, insbesondere:
+- ocrmypdf-path.txt
+- tesseract-path.txt
+- tessdata-path.txt
+
+NEU:
+- Im rechten Bereich erscheint bei Fehlern ein „Debugbericht“-Button.
+- Jede fehlgeschlagene Datei erhält „Fehlerdetails anzeigen“.
+- Der Bericht enthält vollständige OCRmyPDF-Ausgabe, verwendete Sprache, Tesseract-Sprachliste und Pfade.
+- Fehlerberichte können kopiert oder als TXT-Datei gespeichert werden.
+- TESSDATA_PREFIX wird aus der bisherigen Konfiguration automatisch auf den eigentlichen tessdata-Ordner korrigiert.
+- Fehlende Tesseract-Konfigurationen hocr/txt werden in den Benutzer-Sprachordner kopiert.
+
+Wenn danach noch ein PDF scheitert: In der Oberfläche „Debugbericht“ klicken, „Bericht speichern“ wählen und die TXT-Datei hier bereitstellen.

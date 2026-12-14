@@ -1,0 +1,18 @@
+OCR PDF Studio - Sprach-Erkennungsfix
+Stand: 14.12.2026
+
+WICHTIG: Tesseract, Deutsch, Englisch und OCRmyPDF wurden laut deinem Setup-Protokoll bereits installiert. Die Einrichtung muss NICHT erneut ausgeführt werden.
+
+Warum der Fehler auftrat:
+Dein Tesseract meldet die installierten Modelle als "tessdata\deu" und "tessdata\eng". Die alte Anwendung und das alte Setup erwarteten nur "deu" und "eng". Es wurden also vorhandene Sprachdaten fälschlich als fehlend gemeldet.
+
+Installation des Fixes:
+1. OCR PDF Studio vollständig schließen.
+2. Dieses ZIP öffnen und den Inhalt entpacken.
+3. Alle enthaltenen Dateien in denselben Ordner entpacken, in dem deine bisherige "OCR-PDF-Studio-Update.exe" und "Setup-OCR.ps1" liegen. Bei dir ist das laut Fehlermeldung der Unterordner "ocr-pdf-studio".
+4. Windows fragt beim Entpacken, ob Dateien ersetzt werden sollen: "Dateien im Ziel ersetzen" auswählen.
+5. Danach "OCR-PDF-Studio-Update.exe" starten.
+
+Die Dateien tesseract-path.txt, tessdata-path.txt und ocrmypdf-path.txt bleiben unverändert und werden weiterverwendet. Eine erneute Installation von Tesseract, uv, Python oder OCRmyPDF ist nicht erforderlich.
+
+Der Fix passt die grafische Bereitschaftsprüfung und die Sprachprüfung im Setup an das Windows-Ausgabeformat an. Er ändert nichts an den Original-PDFs oder an deren Bilddaten.

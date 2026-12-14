@@ -1,0 +1,88 @@
+﻿**********************
+Windows PowerShell transcript start
+Start time: 20261214185224
+Username: DESKTOP-68KRRHK\Boden
+RunAs User: DESKTOP-68KRRHK\Boden
+Configuration Name: 
+Machine: DESKTOP-68KRRHK (Microsoft Windows NT 10.0.19045.0)
+Host Application: powershell.exe -NoLogo -NoProfile -ExecutionPolicy Bypass -File C:\Users\Boden\Downloads\OCR-PDF-Studio-Sprachfix-Paket\Setup-OCR.ps1
+Process ID: 16688
+PSVersion: 5.1.19041.6456
+PSEdition: Desktop
+PSCompatibleVersions: 1.0, 2.0, 3.0, 4.0, 5.0, 5.1.19041.6456
+BuildVersion: 10.0.19041.6456
+CLRVersion: 4.0.30319.42000
+WSManStackVersion: 3.0
+PSRemotingProtocolVersion: 2.3
+SerializationVersion: 1.1.0.1
+**********************
+OCR PDF Studio - Einrichtung ohne WinGet
+Diese Einrichtung benötigt eine Internetverbindung. Administratorrechte können beim Tesseract-Installer erforderlich sein.
+Anwendungsordner: C:\Users\Boden\Downloads\OCR-PDF-Studio-Sprachfix-Paket
+
+[1/3] Prüfe Tesseract OCR ...
+Tesseract gefunden: C:\Program Files\Tesseract-OCR\tesseract.exe
+
+[2/3] Prüfe uv / Python-Verwaltung ...
+uv gefunden: C:\Users\Boden\.local\bin\uv.exe
+
+[3/3] Installiere OCRmyPDF in der lokalen Anwendungsumgebung ...
+Using Python 3.13.18 environment at: C:\Users\Boden\AppData\Local\OCR-PDF-Studio\ocr-env
+Resolved 30 packages in 136ms
+Checked 30 packages in 3ms
+
+Einrichtung erfolgreich abgeschlossen.
+OCRmyPDF: 17.15.1
+Tesseract: C:\Program Files\Tesseract-OCR\tesseract.exe
+OCRmyPDF und Python: C:\Users\Boden\AppData\Local\OCR-PDF-Studio\ocr-env
+Tesseract-Sprachdaten: C:\Users\Boden\AppData\Local\OCR-PDF-Studio\tessdata
+Du brauchst WinGet nicht. Schließe dieses Fenster und starte OCR-PDF-Studio-Update.exe.
+
+**********************
+Windows PowerShell transcript end
+End time: 20261214185404
+**********************
+**********************
+Windows PowerShell transcript start
+Start time: 20261214190012
+Username: DESKTOP-68KRRHK\Boden
+RunAs User: DESKTOP-68KRRHK\Boden
+Configuration Name: 
+Machine: DESKTOP-68KRRHK (Microsoft Windows NT 10.0.19045.0)
+Host Application: powershell.exe -NoLogo -NoProfile -ExecutionPolicy Bypass -File C:\Users\Boden\Downloads\OCR-PDF-Studio-Sprachfix-Paket\Setup-OCR.ps1
+Process ID: 12480
+PSVersion: 5.1.19041.6456
+PSEdition: Desktop
+PSCompatibleVersions: 1.0, 2.0, 3.0, 4.0, 5.0, 5.1.19041.6456
+BuildVersion: 10.0.19041.6456
+CLRVersion: 4.0.30319.42000
+WSManStackVersion: 3.0
+PSRemotingProtocolVersion: 2.3
+SerializationVersion: 1.1.0.1
+**********************
+OCR PDF Studio - Einrichtung ohne WinGet
+Diese Einrichtung benötigt eine Internetverbindung. Administratorrechte können beim Tesseract-Installer erforderlich sein.
+Anwendungsordner: C:\Users\Boden\Downloads\OCR-PDF-Studio-Sprachfix-Paket
+
+[1/3] Prüfe Tesseract OCR ...
+Tesseract gefunden: C:\Program Files\Tesseract-OCR\tesseract.exe
+
+[2/3] Prüfe uv / Python-Verwaltung ...
+uv gefunden: C:\Users\Boden\.local\bin\uv.exe
+
+[3/3] Installiere OCRmyPDF in der lokalen Anwendungsumgebung ...
+Using Python 3.13.18 environment at: C:\Users\Boden\AppData\Local\OCR-PDF-Studio\ocr-env
+Resolved 30 packages in 632ms
+Checked 30 packages in 3ms
+
+Einrichtung erfolgreich abgeschlossen.
+OCRmyPDF: 17.15.1
+Tesseract: C:\Program Files\Tesseract-OCR\tesseract.exe
+OCRmyPDF und Python: C:\Users\Boden\AppData\Local\OCR-PDF-Studio\ocr-env
+Tesseract-Sprachdaten: C:\Users\Boden\AppData\Local\OCR-PDF-Studio\tessdata
+Du brauchst WinGet nicht. Schließe dieses Fenster und starte OCR-PDF-Studio-Update.exe.
+
+**********************
+Windows PowerShell transcript end
+End time: 20261214190031
+**********************
