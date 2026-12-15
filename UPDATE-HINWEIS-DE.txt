@@ -1,0 +1,21 @@
+OCR PDF Studio – Update mit PDF-Zusammenführung
+
+NEU:
+- PDF zusammenführen: Erstellt ein einziges OCR-PDF aus allen erfolgreich verarbeiteten Dateien.
+- Reihenfolge wie in der Warteschlange.
+- OCR-Fehlerdateien werden ausgelassen und gezählt.
+- Seiten werden nicht rasterisiert und nicht erneut OCR-bearbeitet.
+- Debugbericht mit Kopier- und TXT-Funktion bleibt enthalten.
+- Beenden-Button oben rechts bleibt enthalten.
+
+INSTALLATION:
+1. Studio über „Beenden ×“ schließen (oder Alt+F4).
+2. Dieses ZIP in einen neuen Ordner entpacken.
+3. OCR-PDF-Studio-Update.exe in den bestehenden Anwendungsordner kopieren und die alte EXE ersetzen.
+   Es ist der Ordner, in dem auch ocrmypdf-path.txt liegt.
+4. Die neue EXE starten.
+
+Setup-OCR muss für dieses Update nicht erneut ausgeführt werden.
+Die bestehende OCRmyPDF-/Tesseract-Installation und die PDFs bleiben erhalten.
+
+Das Update wurde als 64-Bit-Windows-GUI kompiliert. Go-Tests und go vet liefen erfolgreich.
