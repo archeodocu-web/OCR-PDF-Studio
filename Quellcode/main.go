@@ -19,6 +19,7 @@ import (
 	"os/exec"
 	"path/filepath"
 	"runtime"
+	"strconv"
 	"strings"
 	"sync"
 	"sync/atomic"
@@ -27,6 +28,9 @@ import (
 
 //go:embed web/index.html
 var webFiles embed.FS
+
+//go:embed tools/rasterize_pdf.py
+var rasterizePDFScript string
 
 const maxBatchBytes int64 = 30 << 30 // 30 GiB per batch; streamed to disk, not held in RAM.
 
@@ -47,6 +51,7 @@ type Job struct {
 	Status        string        `json:"status"`
 	Language      string        `json:"language"`
 	Mode          string        `json:"mode"`
+	Resolution    int           `json:"resolution"`
 	Total         int           `json:"total"`
 	Completed     int           `json:"completed"`
 	Files         []*FileResult `json:"files"`
@@ -398,6 +403,10 @@ func (a *App) handleCreateJob(w http.ResponseWriter, r *http.Request) {
 				if strings.TrimSpace(string(value)) == "redo" {
 					job.Mode = "redo"
 				}
+			case "resolution":
+				if dpi, parseErr := strconv.Atoi(strings.TrimSpace(string(value))); parseErr == nil && isSupportedResolution(dpi) {
+					job.Resolution = dpi
+				}
 			}
 			continue
 		}
@@ -471,7 +480,7 @@ func (a *App) processJob(jobID string) {
 	}
 	job.Status = "processing"
 	files := append([]*FileResult(nil), job.Files...)
-	lang, mode := job.Language, job.Mode
+	lang, mode, resolution := job.Language, job.Mode, job.Resolution
 	a.jobsMu.Unlock()
 
 	ocr := findOCRmyPDF()
@@ -485,21 +494,73 @@ func (a *App) processJob(jobID string) {
 		return
 	}
 
+	var rasterizerPython, rasterizerScriptPath string
+	if resolution > 0 {
+		rasterizerPython = findOCRPython()
+		if rasterizerPython == "" {
+			a.failRemaining(jobID, "Für die PPI-Umwandlung wurde die lokale Python-Umgebung nicht gefunden. Bitte die OCR-Installation reparieren.")
+			return
+		}
+		rasterizerScriptPath = filepath.Join(job.workDir, "rasterize_pdf.py")
+		if err := os.WriteFile(rasterizerScriptPath, []byte(rasterizePDFScript), 0600); err != nil {
+			a.failRemaining(jobID, "Das PPI-Konvertierungsskript konnte nicht vorbereitet werden: "+err.Error())
+			return
+		}
+	}
+
 	for _, file := range files {
 		a.engineSem <- struct{}{}
 		a.updateFile(jobID, file.ID, "processing", "")
 
 		ctx, cancel := context.WithTimeout(context.Background(), 3*time.Hour)
+		var output bytes.Buffer
+		ocrInputPath := file.inputPath
+		if resolution > 0 {
+			renderedPath := filepath.Join(job.workDir, "rendered-"+file.ID+".pdf")
+			renderCmd := exec.CommandContext(ctx, rasterizerPython, rasterizerScriptPath, file.inputPath, renderedPath, strconv.Itoa(resolution))
+			renderCmd.Env = ocrChildEnv(tess)
+			renderCmd.Stdout = &output
+			renderCmd.Stderr = &output
+			if renderErr := renderCmd.Run(); renderErr != nil {
+				contextErr := ctx.Err()
+				cancel()
+				<-a.engineSem
+				message := strings.TrimSpace(output.String())
+				if contextErr == context.DeadlineExceeded {
+					message = "Zeitlimit bei der PPI-Umwandlung überschritten. " + message
+				}
+				if message == "" {
+					message = "PPI-Umwandlung fehlgeschlagen: " + renderErr.Error()
+				}
+				if len(message) > 256*1024 {
+					message = message[len(message)-(256*1024):]
+				}
+				a.updateFile(jobID, file.ID, "error", message)
+				continue
+			}
+			info, statErr := os.Stat(renderedPath)
+			if statErr != nil || info.Size() == 0 {
+				cancel()
+				<-a.engineSem
+				message := "Die PPI-Umwandlung hat keine gültige PDF-Datei erzeugt."
+				if statErr != nil {
+					message += " " + statErr.Error()
+				}
+				a.updateFile(jobID, file.ID, "error", message)
+				continue
+			}
+			ocrInputPath = renderedPath
+		}
+
 		args := []string{"--output-type", "pdf", "--optimize", "0", "--jobs", "2", "-l", lang}
 		if mode == "redo" {
 			args = append(args, "--redo-ocr")
 		} else {
 			args = append(args, "--skip-text")
 		}
-		args = append(args, file.inputPath, file.outputPath)
+		args = append(args, ocrInputPath, file.outputPath)
 		cmd := exec.CommandContext(ctx, ocr, args...)
 		cmd.Env = ocrChildEnv(tess)
-		var output bytes.Buffer
 		cmd.Stdout = &output
 		cmd.Stderr = &output
 		err := cmd.Run()
@@ -850,6 +911,15 @@ func findOCRPython() string {
 		}
 	}
 	return ""
+}
+
+func isSupportedResolution(dpi int) bool {
+	switch dpi {
+	case 96, 120, 144, 150, 200, 240, 300:
+		return true
+	default:
+		return false
+	}
 }
 
 func normalizeTesseractLanguage(line string) string {

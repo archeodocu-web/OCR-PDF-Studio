@@ -215,3 +215,16 @@ func TestNormalizeTesseractLanguage(t *testing.T) {
 		}
 	}
 }
+
+func TestIsSupportedResolution(t *testing.T) {
+	for _, dpi := range []int{96, 120, 144, 150, 200, 240, 300} {
+		if !isSupportedResolution(dpi) {
+			t.Errorf("expected %d PPI to be supported", dpi)
+		}
+	}
+	for _, dpi := range []int{-1, 0, 72, 100, 180, 600} {
+		if isSupportedResolution(dpi) {
+			t.Errorf("expected %d PPI to be rejected", dpi)
+		}
+	}
+}

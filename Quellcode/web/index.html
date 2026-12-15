@@ -41,7 +41,11 @@
             <div class="field"><label for="language">OCR-Sprache</label><select id="language"><option value="deu+eng" selected>Deutsch + Englisch</option><option value="deu">Nur Deutsch</option><option value="eng">Nur Englisch</option></select></div>
             <div class="field"><label for="mode">Vorhandene Textebene</label><select id="mode"><option value="skip" selected>Beibehalten / überspringen</option><option value="redo">Vorhandene OCR erneuern</option></select></div>
           </div>
-          <div class="hint">Originalseiten bleiben erhalten. Keine Bildoptimierung, keine PDF/A-Neukodierung.</div>
+          <div class="settingrow" style="margin-top:12px">
+            <div class="field"><label for="resolution">Seitenauflösung (PPI / DPI)</label><select id="resolution"><option value="0" selected>Original – nicht verändern</option><option value="300">300 PPI – Druckqualität</option><option value="240">240 PPI – sehr hohe Qualität</option><option value="200">200 PPI – ausgewogen</option><option value="150">150 PPI – kompakter</option><option value="144">144 PPI – deutlich kompakter</option><option value="120">120 PPI – stark reduziert</option><option value="96">96 PPI – Bildschirm / kleine Schrift leidet</option></select></div>
+            <div class="field"><label>Hinweis zur Auflösung</label><div style="font-size:11px;line-height:1.45;color:#657188;padding:7px 2px">Bei einem festen PPI-Wert werden die Seiten neu gerendert. Vektoren, vorhandener Text, Links und Formulare werden dabei zu Seitenbildern.</div></div>
+          </div>
+          <div class="hint">„Original“ lässt das PDF unverändert. Bei einer PPI-Auswahl bleibt die Quelldatei unangetastet; nur das OCR-Ergebnis wird auf die gewählte Auflösung gebracht. Die OCR-Textebene wird danach neu ergänzt.</div>
         </div>
         <div class="processrow"><button class="btn btn-primary" id="processBtn" disabled>Alle PDFs verarbeiten <span aria-hidden="true">→</span></button><div class="processhint">Die Quelldateien bleiben unverändert.</div></div>
         <div class="notice" id="leftNotice"></div>
@@ -129,7 +133,7 @@ async function startProcessing(){
   processing=true;updateProcessButton();hideNotice('leftNotice');hideNotice('rightNotice');
   $('progressTitle').textContent='Dateien werden übertragen …';$('progressCount').textContent=`0 / ${queued.length} abgeschlossen`;$('progressFill').style.width='0%';
   $('resultList').innerHTML='<div class="emptyqueue">Batch wird vorbereitet …</div>';$('downloadAllBtn').disabled=true;$('mergePDFBtn').disabled=true;$('debugReportBtn').disabled=true;
-  const fd=new FormData();queued.forEach(f=>fd.append('files',f,f.name));fd.append('language',$('language').value);fd.append('mode',$('mode').value);
+  const fd=new FormData();queued.forEach(f=>fd.append('files',f,f.name));fd.append('language',$('language').value);fd.append('mode',$('mode').value);fd.append('resolution',$('resolution').value);
   try{
     const res=await api('/api/jobs',{method:'POST',body:fd});const data=await res.json();
     if(!res.ok)throw new Error(data.error||'Upload fehlgeschlagen.');
@@ -174,7 +178,7 @@ function renderJob(job){
   $('downloadAllBtn').disabled=successful.length===0;
   $('mergePDFBtn').disabled=successful.length===0||!terminal||merging;
   $('debugReportBtn').disabled=!job.files.some(f=>f.status==='error');
-  $('bulkNote').textContent=successful.length?`${successful.length} fertige PDF-Datei(en) · ${fmtSize(totalOut)}${job.files.some(f=>f.status==='error')?' · Fehlerdateien werden beim Zusammenführen ausgelassen':''}`:'Die Dateien bleiben nur während dieser Sitzung verfügbar.';
+  $('bulkNote').textContent=successful.length?`${successful.length} fertige PDF-Datei(en) · ${fmtSize(totalOut)} · ${job.resolution?job.resolution+' PPI':'Originalauflösung'}${job.files.some(f=>f.status==='error')?' · Fehlerdateien werden beim Zusammenführen ausgelassen':''}`:'Die Dateien bleiben nur während dieser Sitzung verfügbar.';
   latestJob=job;
 }
 
@@ -200,7 +204,7 @@ async function mergeAllPDFs(){
 }
 function debugReportText(job, onlyFileID=''){
   const errors=job.files.filter(f=>f.status==='error'&&(!onlyFileID||f.id===onlyFileID));
-  const lines=['OCR PDF Studio – Debugbericht',`Zeitpunkt: ${new Date().toLocaleString('de-DE')}`,`Job-ID: ${job.id}`,`OCR-Sprache: ${job.language}`,`Modus: ${job.mode}`,`Status: ${job.status}`,`Fehlerdateien: ${errors.length}`,''];
+  const lines=['OCR PDF Studio – Debugbericht',`Zeitpunkt: ${new Date().toLocaleString('de-DE')}`,`Job-ID: ${job.id}`,`OCR-Sprache: ${job.language}`,`Modus: ${job.mode}`,`Auflösung: ${job.resolution?job.resolution+' PPI':'Original'}`,`Status: ${job.status}`,`Fehlerdateien: ${errors.length}`,''];
   for(const f of errors){lines.push(`===== ${f.name} =====`,`Ausgabedatei: ${f.outputName||'—'}`,f.error||'Keine Fehlermeldung gespeichert.','');}
   return lines.join('\n');
 }

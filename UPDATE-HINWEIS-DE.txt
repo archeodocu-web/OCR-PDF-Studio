@@ -1,21 +1,23 @@
-OCR PDF Studio – Update mit PDF-Zusammenführung
+OCR PDF STUDIO – PPI-UPDATE
 
 NEU:
-- PDF zusammenführen: Erstellt ein einziges OCR-PDF aus allen erfolgreich verarbeiteten Dateien.
-- Reihenfolge wie in der Warteschlange.
-- OCR-Fehlerdateien werden ausgelassen und gezählt.
-- Seiten werden nicht rasterisiert und nicht erneut OCR-bearbeitet.
-- Debugbericht mit Kopier- und TXT-Funktion bleibt enthalten.
-- Beenden-Button oben rechts bleibt enthalten.
+- Auflösungswahl: Original, 300, 240, 200, 150, 144, 120 oder 96 PPI.
+- Die gewählte PPI-Stufe wird vor der OCR angewendet.
+- PDF-Seitengröße und Reihenfolge bleiben erhalten.
+- Die OCR-Textebene wird nach dem Rendern ergänzt.
+- Die Quelldatei bleibt unverändert.
+
+WICHTIG:
+Bei einer festen PPI-Auswahl werden sichtbare Seiteninhalte als Bild gerendert.
+Vektortext, Links, Formulare und Annotationen werden in die Seitenbilder
+übernommen und sind danach nicht mehr als separate PDF-Objekte vorhanden.
+"Original" verändert die PDF-Seiten nicht und bleibt die Standardauswahl.
 
 INSTALLATION:
-1. Studio über „Beenden ×“ schließen (oder Alt+F4).
-2. Dieses ZIP in einen neuen Ordner entpacken.
-3. OCR-PDF-Studio-Update.exe in den bestehenden Anwendungsordner kopieren und die alte EXE ersetzen.
-   Es ist der Ordner, in dem auch ocrmypdf-path.txt liegt.
-4. Die neue EXE starten.
+1. Alte Anwendung über Beenden × schließen.
+2. ZIP entpacken.
+3. OCR-PDF-Studio-PPI-Update.exe in den bisherigen Anwendungsordner kopieren
+   und die alte EXE ersetzen (gleicher Ordner, in dem ocrmypdf-path.txt liegt).
+4. Neue EXE starten.
 
-Setup-OCR muss für dieses Update nicht erneut ausgeführt werden.
-Die bestehende OCRmyPDF-/Tesseract-Installation und die PDFs bleiben erhalten.
-
-Das Update wurde als 64-Bit-Windows-GUI kompiliert. Go-Tests und go vet liefen erfolgreich.
+Setup-OCR muss nicht erneut ausgeführt werden.
